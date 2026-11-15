@@ -1,5 +1,10 @@
 import connectDB from "./DB/connection.js";
 import presenceRouter from './Modules/presence/presence.routes.js';
+import userRouter from './Modules/Users/users.routes.js';
+import projectRouter from './Modules/projects/projects.routes.js';
+import taskRouter from './Modules/tasks/tasks.routes.js';
+import documentRouter from './Modules/documents/documents.routes.js';
+import departmentRouter from './Modules/departments/departments.routes.js';
 
 const bootstrap = async (app, express) => {
   // Parse incoming JSON requests
@@ -10,6 +15,11 @@ const bootstrap = async (app, express) => {
 
   // Mount presence routes
   app.use('/api/v1/presence', presenceRouter);
+  app.use('/api/v1/users', userRouter);
+  app.use('/api/v1/projects', projectRouter);
+  app.use('/api/v1/tasks', taskRouter);
+  app.use('/api/v1/documents', documentRouter);
+  app.use('/api/v1/departments', departmentRouter);
 
   // Default welcome route
   app.get("/", (req, res) => {
