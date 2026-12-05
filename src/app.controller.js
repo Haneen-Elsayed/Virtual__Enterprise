@@ -5,6 +5,10 @@ import projectRouter from './Modules/projects/projects.routes.js';
 import taskRouter from './Modules/tasks/tasks.routes.js';
 import documentRouter from './Modules/documents/documents.routes.js';
 import departmentRouter from './Modules/departments/departments.routes.js';
+import companyRouter from './Modules/company/company.routes.js';
+import assetRouter from './Modules/assets/assets.routes.js';
+import auditLogRouter from './Modules/auditLogs/auditLogs.routes.js';
+import notificationRouter from './Modules/notifications/notifications.routes.js';
 
 const bootstrap = async (app, express) => {
   // Parse incoming JSON requests
@@ -20,6 +24,10 @@ const bootstrap = async (app, express) => {
   app.use('/api/v1/tasks', taskRouter);
   app.use('/api/v1/documents', documentRouter);
   app.use('/api/v1/departments', departmentRouter);
+  app.use('/api/v1/company', companyRouter);
+  app.use('/api/v1/assets', assetRouter);
+  app.use('/api/v1/audit-logs', auditLogRouter);
+  app.use('/api/v1/notifications', notificationRouter);
 
   // Default welcome route
   app.get("/", (req, res) => {

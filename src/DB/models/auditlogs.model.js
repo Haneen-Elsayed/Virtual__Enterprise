@@ -1,29 +1,46 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
-const auditLogsSchema = new mongoose.Schema({
+const auditLogSchema = new mongoose.Schema({
+    actorId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: 'User'
     },
     action: {
         type: String,
         required: true,
-        trim: true,
+        trim: true
     },
-    ipAddress: {
+    entity: {
         type: String,
-        trim: true,
+        trim: true
+    },
+    targetType: {
+        type: String,
+        trim: true
+    },
+    targetId: {
+        type: mongoose.Schema.Types.ObjectId
+    },
+    details: {
+        type: mongoose.Schema.Types.Mixed
     },
     severity: {
         type: String,
-        enum: ["Low", "Medium", "High", "Critical"],
-        default: "Low",
+        enum: ['info', 'low', 'medium', 'high', 'critical'],
+        default: 'info'
     },
-    details: {
+    ipAddress: {
         type: String,
-        trim: true,
-    },
-}, { timestamps: true });
+        trim: true
+    }
+}, {
+    timestamps: true
+});
 
-const auditLogsModel = mongoose.models.AuditLog || mongoose.model("AuditLog", auditLogsSchema);
-export default auditLogsModel;
+const AuditLogModel = mongoose.models.AuditLog || mongoose.model('AuditLog', auditLogSchema);
+
+export default AuditLogModel;
