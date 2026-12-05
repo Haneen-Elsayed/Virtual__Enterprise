@@ -9,6 +9,8 @@ import companyRouter from './Modules/company/company.routes.js';
 import assetRouter from './Modules/assets/assets.routes.js';
 import auditLogRouter from './Modules/auditLogs/auditLogs.routes.js';
 import notificationRouter from './Modules/notifications/notifications.routes.js';
+import dashboardRouter from './Modules/dashboard/dashboard.routes.js';
+import authRouter from './Modules/auth/auth.routes.js';
 
 const bootstrap = async (app, express) => {
   // Parse incoming JSON requests
@@ -28,6 +30,8 @@ const bootstrap = async (app, express) => {
   app.use('/api/v1/assets', assetRouter);
   app.use('/api/v1/audit-logs', auditLogRouter);
   app.use('/api/v1/notifications', notificationRouter);
+  app.use('/api/v1/dashboard', dashboardRouter);
+  app.use('/api/v1/auth', authRouter);
 
   // Default welcome route
   app.get("/", (req, res) => {
