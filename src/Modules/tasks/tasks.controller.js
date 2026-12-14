@@ -1,5 +1,5 @@
-import TaskModel from '../../DB/models/tasks.model.js';
-
+ import TaskModel from '../../DB/models/tasks.model.js';
+ 
 // Controller to create a new task
 export const createTask = async (req, res) => {
     try {
@@ -31,8 +31,9 @@ export const createTask = async (req, res) => {
 
 // Controller to get all tasks
 export const getTasks = async (req, res) => {
-    try {
     
+    try {
+      
         const tasks = await TaskModel.find()
             .populate('projectId')
             .populate('assignedTo')

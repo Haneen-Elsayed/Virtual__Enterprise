@@ -31,6 +31,11 @@ const userSchema = new mongoose.Schema({
         required: true,
         ref: "Department",
     },
+    company_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    required: true,
+    ref: "Company",
+     },
     password: {
         type: String,
         required: true,  

@@ -21,7 +21,7 @@ export const register = async (req, res) => {
             });
         }
 
-        const { name, fullName, email, password, role, departmentId, companyId } = req.body;
+        const { name, email, password, role, department_id, company_id } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({
@@ -41,13 +41,12 @@ export const register = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = await UserModel.create({
-            name: name || fullName,
-            fullName: fullName || name,
+             name,
             email: email.toLowerCase().trim(),
             password: hashedPassword,
-            role: role || 'employee',
-            departmentId,
-            companyId
+            role: role || 'Employee',
+            department_id,
+           company_id
         });
 
         const token = signToken(newUser._id, newUser.role);

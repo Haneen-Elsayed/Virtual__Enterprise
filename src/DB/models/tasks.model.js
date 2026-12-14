@@ -1,5 +1,6 @@
 import mongoose from"mongoose";
 
+
 const tasksschema=new mongoose.Schema({
    title: {
      type: String,
@@ -12,7 +13,7 @@ const tasksschema=new mongoose.Schema({
 
  projectId: {
          type: mongoose.Schema.Types.ObjectId,
-         ref: "Projects", required: true, },
+         ref: "Project", required: true, },
  assignedTo: { 
          type: mongoose.Schema.Types.ObjectId,
          ref: "User",
